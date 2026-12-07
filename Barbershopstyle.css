@@ -3,7 +3,7 @@ body{
 	flex-direction: column;
 	margin: 0;
 	padding: 0;
-	height: 100vh;
+	min-height: 100vh;
 	font-family: Arial, Helvetica, sans-serif;
 }
 .Sign-in{
@@ -44,9 +44,27 @@ body{
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	background-color: #000000;
+	background-color: DarkOliveGreen;
 	color: white;
 	text-align: center;
+}
+
+.header_barbershop{
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+	align-items: center;
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 100%;
+	background-color: DarkOliveGreen;
+	color: white;
+	padding-left: 10px;
+	text-align: left;
+	opacity: 1.0;
+	z-index: 1;
+	justify-content: space-between;
 }
 
 .header{
@@ -65,7 +83,29 @@ body{
 	opacity: 1.0;
 	z-index: 1;
 }
-
+.menu-button{
+	display:flex;
+	flex-direction: column;
+	gap: 20px;
+	justify-content: space-between;
+	width: 100px;
+	height: 80px;
+	padding: 10px;
+	cursor: pointer;
+	background-color: transparent;
+	border: none;
+	margin-left: auto;
+	margin-right: 10px;
+}
+.dash{
+	display:block;
+	width:100%;
+	height: 10px;
+	background-color: #fff;
+	color: #fff;
+	border-radius: 8px;
+	transition: transform 0.3s ease, opactity 0.3s ease;
+}
 a{
 	text-decoration: none;
 	color: #fff;
@@ -73,6 +113,190 @@ a{
 	padding:10px;
 	border-radius: 8px;
 }
+
+.nav_links{
+	text-decoration: none;
+	color: #fff;
+	background-color:transparent;
+	padding:0;
+	border-radius: 0;
+}
+.nav_barbershop{
+	width:300px;
+}
+.nav_barbershop li{
+	text-decoration: none;
+}
+.nav_barbershop ul{
+	text-decoration: none;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateX(-100%);
+	transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0.1s;
+	height: 0;
+	width: 0;
+	margin:0;
+	padding: 0;
+}
+.nav_barbershop.clicked ul{
+	position: absolute;
+	list-style-type: none;
+	background-color: #000000;
+	margin-top: 0;
+	margin-bottom: 0;
+	margin-left: 0;
+	margin-right: 10px;
+	padding: 0px;
+	height: auto;
+	width:400px;
+	transform: translateX(0);
+	opacity: 1;
+	visibility: visible;
+}
+
+.nav_barbershop.clicked li {
+	text-decoration: none;
+	width: 400px;
+	padding: 10px;
+}
+
+.nav_barbershop.clicked li:hover {
+	box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.2);
+}
+
+.nav_barbershop.clicked .nav_links{
+	display: inline-block;
+	width: 100%;
+	height: 100%;
+}
+.nav_barbershop.clicked .nav_links:hover{
+	box-shadow: none;
+}
+
+.nav_barbershop.clicked .menu-button .dash:nth-child(1) {
+	transform: translateY(26px) rotate(45deg);
+}
+
+.nav_barbershop.clicked .menu-button .dash:nth-child(2) {
+	opacity: 0;
+}
+.nav_barbershop.clicked .menu-button .dash:nth-child(3) {
+	transform: translateY(-26px) rotate(-45deg);
+}
+
 a:hover{
 	box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.2);
+}
+
+.header_logo{
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	margin-top:10px;
+	margin-bottom:10px;
+}
+
+.header_links{
+	text-decoration: none;
+	color: #fff;
+	background-color:transparent;
+	padding:0;
+	border-radius: 0;
+	font-size: x-large;
+}
+
+.header_links:hover{
+	box-shadow: none;
+	transition: color 1s ease-in-out, text-decoration 1s ease-in-out;
+	color: yellow;
+	text-decoration: underline yellow;
+}
+
+.barbershop_main{
+	padding-top:100px;
+	height: 100%;	
+	background-color: #000000;
+	color: white;
+}
+
+.Message{
+	font-size: 4em;
+	margin-bottom: 40px;
+	white-space: pre-wrap;
+}
+
+.BookApp{
+	font-size: 1.5em;
+	padding: 20px 20px;
+	border-radius: 8px;
+	background-color: Tan;
+	color:white;
+	text-decoration: none;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.BookApp:hover{
+	background-color: #90D5FF;
+	color: #000000;
+}
+
+#Home{
+	text-align: center;
+}
+#About {
+  display: flex;
+  align-items: center;
+  margin: 120px; 
+  gap: 40px;  
+  border-top: 1px solid #000000;             
+}
+
+#Contact {
+  display: flex;
+  align-items: center;
+  margin: 120px; 
+  gap: 40px;  
+  border-top: 1px solid #000000;             
+}
+
+.About {
+  flex: 1;               
+  display: flex;
+  flex-direction: column;  
+}
+
+.Img {
+  flex: 1;                
+}
+
+#Hours{
+	border-spacing: 30px;
+	border: 1px solid #fff;
+	border-radius: 8px;
+	margin-left: 45px;
+}
+
+.Telephone{
+	padding: 0;
+	background-color: #000000;
+	border-radius: 0;
+}
+.Telephone:Hover{
+	transition: color 1s ease-in-out, text-decoration 1s ease-in-out;
+	color: Blue;
+	text-decoration: underline Blue;
+}
+.barbershop_text{
+	font-size: 1em;
+	width: 60%;
+	line-height: 1.5;
+	padding-bottom: 50px;
+	text-align: left;
+}
+html{
+	scroll-behavior: smooth;
+}
+
+section{
+	margin-bottom: 200px;
 }
