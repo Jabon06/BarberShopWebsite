@@ -339,7 +339,7 @@ section{
 	padding: 10px;
 	background-color: #1E1E1E;
 	color:#B3B3B3;
-	transition: border-color 0.3s ease transform 0.3s ease-out box-shadow 0.3s ease-out;
+	transition: border-color 0.3s ease, transform 0.3s ease-out, box-shadow 0.3s ease-out;
 	border-radius: 8px;
 }
 
@@ -354,11 +354,12 @@ section{
 	border-top:none;
 	border-radius: 8px;
 	padding: 10px;
-	height: 400px;
-	width: 400px;
+	width: 100%;         
+	max-width: 400px;  
+	box-sizing: border-box;
 }
 
-#calendar_cell .Calendar_day{
+.Calendar_day{
 	border: 1px solid #333333; 
 	padding: 10px;
 	background-color: #1E1E1E;
@@ -366,19 +367,29 @@ section{
 	transition: border-color 0.3s ease;
 	border-radius: 8px;
 	position: relative; 
-	height: 30px;       
-	width: 60px;        
+	height: 30px;      
+	width: 14.28%;      
 	text-align: center;
 	vertical-align: middle;
 }
 
-.day-number{
+.cell-wrapper {
+	position: relative;  
+	width: 100%;
+	height: 45px;         
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* 3. Your text layers cleanly underneath */
+.day-number {
 	position: relative;
 	z-index: 1;         
 	pointer-events: none; 
 }
 
-#calendar_cell .Calendar_day:hover{
+.Calendar_day:hover{
 	border:1px solid #FF0000; 
 	cursor: pointer;
 }

@@ -28,7 +28,7 @@ function CreateCalendar(){
                 continue;
             }
             let day = daysinweek[j];
-            calendarcontent += "<td class='Calendar_day'><span class='day-number'>" + day + "<br><br>" + x++ + "</span><button class='Book_App' onclick = 'console.log(\"Book button clicked\")'>Book</button> </td>";
+            calendarcontent += "<td class='Calendar_day'><div class='cell-wrapper'><span class='day-number'>" + day + "<br><br>" + x++ + "</span><button class='Book_App' onclick = 'console.log(\"Book button clicked\")'>Book</button></div> </td>";
 
         }
         calendarcontent += "</tr>";

@@ -5,6 +5,7 @@ session_start();
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="Barbershopstyle.css">
     <link rel="icon" type="image/png" href="ScissorLogo.png">
     <script src="BarbershopScript.js"></script>
