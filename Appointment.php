@@ -5,7 +5,7 @@ include('header.php')
 <main class = "barbershop_main">
     <section Class = "Barbers">
         <table id="Barbers_table">
-            <caption style = "text-align: left; font-size:xx-large; padding: 20px 0px; border-bottom: 1px solid #333333;"><strong>Barbers</strong></caption>
+            <caption class = table_title><strong>Barbers</strong></caption>
             <tr style="margin-bottom: 20px;">
                 <td class="Barber_cell">
                     <h2>Barber 1</h2>
@@ -47,8 +47,11 @@ include('header.php')
                 </td>
             </tr>
         </table>
+        <div class="Calendar_container">
+            <h1 style="text-align: left;">Select a Date</h1>
         <?php include('Calendar.php'); ?>
         <script>CreateCalendar();</script>
+    </div>
     </section>
 </main>
 </body>
