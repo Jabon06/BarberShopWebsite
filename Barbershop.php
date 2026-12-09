@@ -1,43 +1,14 @@
 <?php
-session_start();
-$Login = '<li><a href="Login.php" class="nav_links">Login</a></li>';
-$Register = '<li><a href="Register.php" class="nav_links">Signup</a></li>';
-$Logout = '<li><a href="Logout.php" class="nav_links">Logout</a></li>';
 $PageTitle = 'Barbershop';
-$Welcome = isset($_SESSION['Firstname']) ? 'Welcome ' . $_SESSION['Firstname'] : 'Welcome Guest User';
 include('header.php');
 ?>
-    <body>
-    <header class="header_barbershop">
-    <img src="ScissorLogo.png" class="header_logo">
-    <a href="#Home" class="header_links">Home</a>
-    <a href="#About" class="header_links">About</a>
-    <a href="#Contact" class="header_links">Contact</a>
-    <nav class="nav_barbershop">
-    <button onclick="ClickMenuButton()" class="menu-button">
-        <span class="dash"></span>
-        <span class="dash"></span>
-        <span class="dash"></span>
-    </button>
-    <ul>
-        <?php if(!isset($_SESSION['Firstname'])){
-            echo $Login;
-            echo "<hr>";
-            echo $Register;
-    }
-    else
-        echo $Logout;
-    ?>
-    </ul>
-    </nav>
-    </header>
     <main class="barbershop_main">
 
         <section id="Home">
         <h1 class = "Message">  PRECISION. 
 STYLE. QUALITY.</h1>
         <h2 style="margin-bottom: 50px;">WCC'S MOST FAMOUS BARBERSHOP</h2>
-        <a href="Appointments.php" class="BookApp">Book an Appointment</a>
+        <a href="Appointment.php" class="BookApp">Book an Appointment</a>
         <p style="font-size: 1em; margin-top: 40px; "  >Valhalla, NY EST. 2026</p>
         </section>
 
@@ -98,6 +69,7 @@ STYLE. QUALITY.</h1>
         </table>
     </div>
     </section>
+</body>
 <?php
 include ('footer.php');
 ?>

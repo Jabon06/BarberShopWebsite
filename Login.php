@@ -22,7 +22,7 @@ if(isset($_POST['Firstname']) && isset($_POST['Password']) && isset($_POST['Last
 
 <?php
 $PageTitle = 'Login';
-include('header.php');
+include('loginheader.php');
 ?>
 	<body>
 		<header class="header">
@@ -41,7 +41,8 @@ include('header.php');
 		<input type="password" id="password" name="Password" class="textfield"><br>
 		<br>
 		<input type="submit" value="Login" class="button"><br><br>
-		<a href="Register.php">Don't have an account? Register here.</a>
+		<a href="Register.php">Don't have an account? Register here.</a><br><br>
+		<a href="Barbershop.php" class = nav_links style="text-decoration: underline; color: blue;">Continue as a guest.</a>
 		</form>
 		</div>
 	</main>

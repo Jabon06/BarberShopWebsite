@@ -22,7 +22,7 @@ if(isset($_POST['Firstname']) && isset($_POST['Password']) && isset($_POST['Last
 
 <?php
 $PageTitle = 'Register';
-include('header.php');
+include('loginheader.php');
 ?>
 <body>
 	<header class="header">
