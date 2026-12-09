@@ -47,6 +47,7 @@ body{
 	background-color: #FF0000;
 	color: white;
 	text-align: center;
+	z-index: 100;
 }
 
 .header_barbershop{
@@ -364,6 +365,17 @@ section{
 	color:#B3B3B3;
 	transition: border-color 0.3s ease;
 	border-radius: 8px;
+	position: relative; 
+	height: 30px;       
+	width: 60px;        
+	text-align: center;
+	vertical-align: middle;
+}
+
+.day-number{
+	position: relative;
+	z-index: 1;         
+	pointer-events: none; 
 }
 
 #calendar_cell .Calendar_day:hover{
@@ -380,11 +392,13 @@ section{
 }
 
 .BookApp{
-	visibility: hidden;
+	position: absolute;
 	opacity: 0;
 	background-color: transparent;
 	border: none;
+	inset: 0;
 	padding: 0;
-	width: 0;
-	height: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 2;
 }

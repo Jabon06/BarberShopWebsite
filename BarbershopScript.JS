@@ -15,6 +15,7 @@ function CreateCalendar(){
     const lastDay = new Date(currentYear, currentMonth, daysInMonth).getDay();
     const month = document.querySelector("#Calendar caption strong");
     monthnames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    daysinweek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     month.textContent = monthnames[currentMonth] + " " + currentYear;
     for(let i = 0; i < 5; i++){
         calendarcontent += "<tr>";
@@ -26,7 +27,8 @@ function CreateCalendar(){
                 calendarcontent += "<td></td>";
                 continue;
             }
-            calendarcontent += "<td class='Calendar_day'>" + x++ + "<button class='BookApp'>Book</button> </td>";
+            let day = daysinweek[j];
+            calendarcontent += "<td class='Calendar_day'><span class='day-number'>" + day + "<br><br>" + x++ + "</span><button class='BookApp' onclick = 'console.log(\"Book button clicked\")'>Book</button> </td>";
 
         }
         calendarcontent += "</tr>";
