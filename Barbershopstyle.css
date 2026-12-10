@@ -96,7 +96,7 @@ body{
 	background-color: transparent;
 	border: none;
 	margin-left: auto;
-	margin-right: 10px;
+	margin-right: 0;
 }
 .dash{
 	display:block;
@@ -106,6 +106,14 @@ body{
 	color: #fff;
 	border-radius: 8px;
 	transition: transform 0.3s ease, opactity 0.3s ease;
+}
+
+.dash:nth-child(1) {
+	transform: translateY(25px) rotate(45deg);
+}
+
+.dash:nth-child(2) {
+	transform: translateY(-25px) rotate(-45deg);
 }
 a{
 	text-decoration: none;
@@ -349,14 +357,17 @@ section{
 	box-shadow: 4px 4px 15px rgba(255, 0, 0, 0.15); 
 }
 
+
+
 #Calendar{
-	border: 1px solid #333333;
+	border: none;
 	border-top:none;
 	border-radius: 8px;
 	padding: 10px;
 	width: 100%;         
 	max-width: 400px;  
 	box-sizing: border-box;
+	z-index: 1;
 }
 
 .Calendar_day{
@@ -371,6 +382,13 @@ section{
 	width: 14.28%;      
 	text-align: center;
 	vertical-align: middle;
+}
+
+.Calendar_day.pastday{
+	 color: rgba(255, 255, 255, 0.35);
+    opacity: 0.6;
+    pointer-events: none;
+	cursor:not-allowed;
 }
 
 .cell-wrapper {
@@ -399,7 +417,36 @@ section{
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	margin-top: 20px;
+	transform: translateX(-100%);
+	transition: transform 0.3s ease;
+	z-index: 3; 
+	position:fixed;
+	top:0;
+	left:0;
+	width:100%;
+	height:100%;
+}
+
+.Calendar_container.active{
+	transform: translateX(0);
+	background-color: rgba(255, 255, 255, 0.3);
+  	backdrop-filter: blur(5px);
+	margin: 0;
+}
+
+.Calendar_wrapper{
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	justify-content: center;
+	align-items: center;
+	background-color: blue;
+	width:500px;
+	height: 600px;
+	box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.2);
+	border:1px solid #000000;
+	z-index: 0;
+	border-radius: 8px;
 }
 
 .Book_App{
@@ -411,5 +458,25 @@ section{
 	padding: 0;
 	width: 100%;
 	height: 100%;
-	z-index: 2;
+	z-index: 4;
+}
+
+.Book_App:Hover{
+	cursor: pointer;
+}
+
+.Haircuts{
+	padding:40px 20px;
+}
+
+.section-title{
+	font-size: xx-large;
+	border-bottom: 1px solid #333333;
+}
+
+.haircuts-grid {
+  display: grid;
+  /* Automatically fits as many columns as possible, minimum 250px wide each */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  gap: 20px; 
 }
