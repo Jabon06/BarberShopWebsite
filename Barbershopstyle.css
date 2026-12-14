@@ -420,6 +420,7 @@ section{
 	align-items: center;
 	justify-content: center;
 	transform: translateX(-100%);
+	opacity: 0;
 	transition: transform 0.3s ease;
 	z-index: 3; 
 	position:fixed;
@@ -431,6 +432,7 @@ section{
 
 .Calendar_container.active{
 	transform: translateX(0);
+	opacity: 100;
 	background-color: rgba(255, 255, 255, 0.3);
   	backdrop-filter: blur(5px);
 	margin: 0;
@@ -572,4 +574,14 @@ section{
 
 input[type="checkbox"] {
   accent-color: #000000; 
+}
+
+.Text_display{
+	color: yellow; 
+	text-align: left; 
+	margin: 15px 25px;
+}
+
+#Timeslots{
+	padding:0;
 }

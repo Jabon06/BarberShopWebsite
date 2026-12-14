@@ -4,7 +4,14 @@ const barber_services = [
     "the-side-part",
     "the-crew-cut",
     "beard-trim",
-    "beard-shaping"
+    "beard-shaping",
+    "9am",
+    "10am",
+    "11am",
+    "1pm",
+    "2pm",
+    "3pm",
+    "4pm"
   ],
   
   // Barber 2: Modern Styles & Haircuts
@@ -12,14 +19,28 @@ const barber_services = [
     "classic-quiff",
     "undercut",
     "hair-wash",
-    "hair-styling"
+    "hair-styling",
+    "10am",
+    "11am",
+    "12pm",
+    "2pm",
+    "3pm",
+    "4pm",
+    "5pm"
   ],
   
   // Barber 3: Unique Styles & Personalized Cuts
   [
     "long-round-layered",
     "tousled-the-bad-boy-cut",
-    "kids-haircut"
+    "kids-haircut",
+    "11am",
+    "12pm",
+    "1pm",
+    "3pm",
+    "4pm",
+    "5pm",
+    "6pm"
   ],
   
   // Barber 4: Fades & Creative Designs
@@ -28,7 +49,15 @@ const barber_services = [
     "low-fade",
     "high-fade",
     "taper-fade",
-    "line-up-shape-up"
+    "line-up-shape-up",
+    "9am",
+    "10am",
+    "11am",
+    "12pm",
+    "1pm",
+    "2pm",
+    "4pm",
+    "5pm"
   ],
   
   // Barber 5: Classic Cuts & Grooming Services
@@ -37,7 +66,16 @@ const barber_services = [
     "the-buzz-cut-military-cut",
     "bald-head",
     "hot-towel-shave",
-    "eyebrow-trim"
+    "eyebrow-trim",
+    "11am",
+    "12pm",
+    "1pm",
+    "2pm",
+    "3pm",
+    "5pm",
+    "6pm",
+    "7pm",
+    "8pm"
   ],
   
   // Barber 6: Trendy Styles & Color Treatments
@@ -46,10 +84,20 @@ const barber_services = [
     "tousled-the-bad-boy-cut",
     "classic-pompadour",
     "the-side-part",
-    "color-treatments"
+    "color-treatments",
+    "11am",
+    "12pm",
+    "1pm",
+    "2pm",
+    "3pm",
+    "4pm",
+    "6pm",
+    "7pm",
+    "8pm"
   ]
 ];
 
+let current_barber = '';
 function ClickMenuButton() {
     const navBarbershop = document.querySelector('nav.nav_barbershop');
     if (navBarbershop) {
@@ -67,6 +115,7 @@ function Clickbookbarber(button) {
     const parentCell = button.closest('td');
     const nearesth2 = parentCell ? parentCell.querySelector('h2') : null;
     if (nearesth1 && nearesth2) {
+        current_barber = nearesth2.textContent;
         nearesth1.textContent = "Book with " + nearesth2.textContent;
     }
 }
@@ -152,6 +201,17 @@ function GoBackToCalendar() {
     switchView(haircutView, calendarView);
 }
 
+function ConfirmationScreen(){
+    const Calendar_container = document.querySelector('.Calendar_container');
+    const haircutView = document.getElementById('haircutViewSection');
+    const confirmationview = document.getElementById('Confirmation_Screen');
+    const nearesth1 = Calendar_container.querySelector('h1');
+    if (nearesth1) {
+        nearesth1.textContent = "Confirm Appointment with " + current_barber;
+    }
+    switchView(haircutView, confirmationview);
+}
+
 function switchView(hideView, showView) {
     hideView.classList.remove('active');
     hideView.classList.add('hidden');
@@ -176,8 +236,6 @@ function Exitbookbarber(){
 function Barberservices(button){
     let lastidchar = button.id.at(-1) - 1;
     let currentservice = barber_services[lastidchar] || [];
-    let cost = '';
-    let time = '';
     const listItems = document.querySelectorAll('.schedule li');
     listItems.forEach((item) => {
         const exists = currentservice.includes(item.id);
@@ -188,33 +246,27 @@ function Barberservices(button){
          else {
             item.style.display = 'none';  // Hide if they do not
         }
-});
+    });
+
+    const barberNumber = button.id.at(-1);
+    document.querySelectorAll('.time-slot-group').forEach((slotGroup) => {
+        slotGroup.style.display = slotGroup.dataset.barber === barberNumber ? 'block' : 'none';
+    });
     
 }
 let currenttotal = 0;
 let currenttime = 0;
 
-function selectedoption(){
-    const listItems = document.querySelectorAll('.schedule li');
-    listItems.forEach((item) => {
-        if(item.style.display == 'block'){
-            const checkbox = item.querySelector('input[type="checkbox"]');
-
-        if (checkbox) {
-            checkbox.removeEventListener('change', updatetotals);
-            checkbox.addEventListener('change', updatetotals);
-        }
-        
-    }
-});
-}
-
 function updatetotals(event){
-    event.stopPropagation();
+
+    let listitem = event.target.closest('li');
+    if(!listitem) return;
+    const cost = Number(listitem.dataset.cost) || 0;
+    const time = Number(listitem.dataset.time) || 0;
 
         if(event.target.checked){
-        currenttotal += Number(listitem.dataset.cost);
-        currenttime += Number(listitem.dataset.time);
+        currenttotal += cost;
+        currenttime += time;
         console.log('added');
         }
         else{
@@ -222,6 +274,23 @@ function updatetotals(event){
         currenttime -= Number(listitem.dataset.time);
         console.log('subtracted');
         }
-        console.log("Total Cost: $" + currenttotal + " " + "Total Time: " + currenttime + " mins.");
+        let textouput = document.getElementById('cost_time');
+        textouput.innerHTML = "Total: $" + currenttotal + " Time: " + currenttime + " mins.";
 }
-selectedoption();
+
+function onetimeslot(){
+    let timeslotlist = document.getElementById('Timeslots');
+    const checkboxes = timeslotlist.querySelectorAll('input[type="checkbox"]');
+
+    checkboxes.forEach((timeslot) => {
+        timeslot.addEventListener('change', () => {
+            if(timeslot.checked){
+                checkboxes.forEach((box) =>{
+                    if(box !== timeslot){
+                        box.checked = false;
+                    }
+                })
+            }
+        })
+    });
+}
