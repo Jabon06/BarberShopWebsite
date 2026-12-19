@@ -444,7 +444,7 @@ section{
 	position: relative;
 	justify-content: center;
 	align-items: center;
-	background-color: blue;
+	background-color: #000000;
 	width:500px;
 	max-height: 800px;
 	padding-top: 50px;
@@ -584,4 +584,69 @@ input[type="checkbox"] {
 
 #Timeslots{
 	padding:0;
+}
+/* ---------- Confirmation screen ---------- */
+.service-list{
+	list-style: none;
+	padding: 0;
+}
+
+.checkout{
+	list-style: none;
+	margin: 70px 20px 20px;
+	padding: 20px;
+	background: #1E1E1E;
+	border: 1px solid #333333;
+	border-radius: 8px;
+	color: #ffffff;
+}
+
+.checkout li{
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 10px 0;
+	border-bottom: 1px dashed #333333;
+}
+
+.checkout li span:first-child{
+	color: #B3B3B3;
+}
+
+.checkout .total{
+	border-bottom: none;
+	font-weight: bold;
+	font-size: 1.2em;
+	color: yellow;
+}
+
+.checkout .total span:first-child{
+	color: yellow;
+}
+
+.time-warning{
+	color: #FF6B6B;
+	margin: 0 20px;
+}
+
+.pay-note{
+	color: #B3B3B3;
+	margin: 10px 20px;
+}
+
+.booking-form{
+	text-align: center;
+	margin: 30px 0 10px;
+}
+
+.booked{
+	max-width: 500px;
+	margin: 40px auto;
+	padding: 30px;
+	text-align: center;
+}
+
+.booked .checkout{
+	margin: 30px 0;
+	text-align: left;
 }

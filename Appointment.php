@@ -237,7 +237,7 @@ include('header.php')
         </table>
         <div class="Calendar_container">
             <div class="Calendar_wrapper">
-              <h1 style="text-align: left; color: white;"></h1>
+            <h1 style="text-align: left; color: white; padding-top: 30px; padding-left: 20px;"></h1>
             <button onclick="Exitbookbarber()" class="menu-button">
             <span class="dash"></span>
             <span class="dash"></span>
@@ -257,13 +257,24 @@ include('header.php')
                 <button class="back-btn" id="confirm_haircuts" onclick="ConfirmationScreen()">Confirm Cart</button>
             </div>
 
-            <div id="Confirmation_Screen">
+            <div id="Confirmation_Screen" class="modal-view hidden">
+              <button class="back-btn" onclick="GoBackToCart()">← Back to Cart</button>
+                <!-- Uses its own class, not "schedule", so the service selectors don't pick it up -->
+                <ul class="checkout" id="checkout">
+                </ul>
+                <p class="time-warning" id="time_warning"></p>
+                <p class="pay-note">Payment is collected at the shop.</p>
 
+                <!-- The hidden field is filled in by checkoutlist() in BarbershopScript.JS -->
+                <form method="post" action="BookAppointment.php" class="booking-form">
+                    <input type="hidden" name="booking" id="bookingData">
+                    <button type="submit" class="BookApp">Confirm &amp; Book</button>
+                </form>
             </div>
         </div>
     </div>
     </section>
 </main>
 </body>
-</html>
 <?php include ('footer.php');?>
+</html>

@@ -106,6 +106,7 @@ function ClickMenuButton() {
 }
 
 function Clickbookbarber(button) {
+    resetCart(); // clear any selections left over from a different barber
     Barberservices(button);
     const Calendar_container = document.querySelector('.Calendar_container');
     if (!Calendar_container) return;
@@ -127,7 +128,8 @@ closingdate.setHours(0,0,0,0);
 
 function isPastDay(year, month, day) {
   const calendarDate = new Date(year, month, day);
-  if(calendarDate == Today){
+  // Two Date objects are never == to each other, so compare them as text
+  if(calendarDate.toDateString() === Today.toDateString()){
     return current_hour > 21;
   }
   return calendarDate < closingdate
@@ -140,7 +142,6 @@ function CreateCalendar(){
     const currentDate = new Date();
     const currentMonth = currentDate.getMonth();
     const currentYear = currentDate.getFullYear();
-    const currentDay = currentDate.getDate();
     const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
     const lastDay = new Date(currentYear, currentMonth, daysInMonth).getDay();
@@ -152,11 +153,12 @@ function CreateCalendar(){
     }
 
     let x = 0;
-    for(let i = 0; i < 5; i++){
+    // Some months need 6 rows (e.g. 31 days starting on a Friday)
+    for(let i = 0; i < 6; i++){
+        if (x >= daysInMonth) break;
         calendarcontent += "<tr>";
         for(let j = 0; j < 7; j++){
-            let currentloopdate = new Date(currentYear, currentMonth, x);
-            if(x > daysInMonth || (i == 5 && lastDay < 6)){
+            if(x >= daysInMonth){
                 break;
             }
             if(i == 0 && j < firstDay){
@@ -177,7 +179,7 @@ function CreateCalendar(){
     }
     calendar.innerHTML = calendarcontent;
 }
-
+let selected_date = '';
 function SelectDateAndProceed(button) {
     const selectedDay = button.getAttribute('data-date');
     const monthYearText = document.querySelector("#Calendar caption strong").textContent; // e.g., "December 2026"
@@ -186,6 +188,7 @@ function SelectDateAndProceed(button) {
     const selectedDateDisplay = document.getElementById('SelectedDateDisplay');
     if (selectedDateDisplay) {
         selectedDateDisplay.textContent = `Selected Date: ${monthYearText.split(' ')[0]} ${selectedDay}, ${monthYearText.split(' ')[1]}`;
+        selected_date = selectedDateDisplay.textContent;
     }
 
     const calendarView = document.getElementById('calendarViewSection');
@@ -198,10 +201,29 @@ function SelectDateAndProceed(button) {
 function GoBackToCalendar() {
     const calendarView = document.getElementById('calendarViewSection');
     const haircutView = document.getElementById('haircutViewSection');
+    const confirmationview = document.getElementById('Confirmation_Screen');
     switchView(haircutView, calendarView);
+    switchView(confirmationview,calendarView);
+}
+
+function GoBackToCart() {
+    const haircutView = document.getElementById('haircutViewSection');
+    const confirmationview = document.getElementById('Confirmation_Screen');
+    switchView(confirmationview, haircutView);
 }
 
 function ConfirmationScreen(){
+    // Don't let people confirm an empty cart
+    const picked = document.querySelectorAll('.schedule li:not(.timeslot) input:checked');
+    if (!selected_time) {
+        alert('Please pick a time slot.');
+        return;
+    }
+    if (picked.length === 0) {
+        alert('Please choose at least one service.');
+        return;
+    }
+
     const Calendar_container = document.querySelector('.Calendar_container');
     const haircutView = document.getElementById('haircutViewSection');
     const confirmationview = document.getElementById('Confirmation_Screen');
@@ -210,6 +232,7 @@ function ConfirmationScreen(){
         nearesth1.textContent = "Confirm Appointment with " + current_barber;
     }
     switchView(haircutView, confirmationview);
+    checkoutlist();
 }
 
 function switchView(hideView, showView) {
@@ -230,12 +253,16 @@ function Exitbookbarber(){
         document.getElementById('calendarViewSection').classList.remove('hidden');
         document.getElementById('haircutViewSection').classList.add('hidden');
         document.getElementById('haircutViewSection').classList.remove('active');
+        document.getElementById('Confirmation_Screen').classList.add('hidden');
+        document.getElementById('Confirmation_Screen').classList.remove('active');
     }, 300);
 }
 
+let currentservice = null;
+
 function Barberservices(button){
     let lastidchar = button.id.at(-1) - 1;
-    let currentservice = barber_services[lastidchar] || [];
+    currentservice = barber_services[lastidchar] || [];
     const listItems = document.querySelectorAll('.schedule li');
     listItems.forEach((item) => {
         const exists = currentservice.includes(item.id);
@@ -248,15 +275,22 @@ function Barberservices(button){
         }
     });
 
-    const barberNumber = button.id.at(-1);
-    document.querySelectorAll('.time-slot-group').forEach((slotGroup) => {
-        slotGroup.style.display = slotGroup.dataset.barber === barberNumber ? 'block' : 'none';
+}
+
+// Clears every checkbox and running total so each booking starts fresh
+function resetCart(){
+    document.querySelectorAll('.schedule input[type="checkbox"]').forEach((box) => {
+        box.checked = false;
     });
-    
+    currenttotal = 0;
+    currenttime = 0;
+    selected_time = '';
+    selected_date = '';
+    const textoutput = document.getElementById('cost_time');
+    if (textoutput) textoutput.textContent = '';
 }
 let currenttotal = 0;
 let currenttime = 0;
-
 function updatetotals(event){
 
     let listitem = event.target.closest('li');
@@ -277,20 +311,70 @@ function updatetotals(event){
         let textouput = document.getElementById('cost_time');
         textouput.innerHTML = "Total: $" + currenttotal + " Time: " + currenttime + " mins.";
 }
+// The chosen time lives in its own variable, so it never gets
+// added to a barber's list in barber_services
+let selected_time = '';
 
 function onetimeslot(){
-    let timeslotlist = document.getElementById('Timeslots');
-    const checkboxes = timeslotlist.querySelectorAll('input[type="checkbox"]');
-
+    const checkboxes = document.querySelectorAll('#Timeslots input[type="checkbox"]');
     checkboxes.forEach((timeslot) => {
         timeslot.addEventListener('change', () => {
-            if(timeslot.checked){
-                checkboxes.forEach((box) =>{
-                    if(box !== timeslot){
-                        box.checked = false;
-                    }
-                })
+            if (timeslot.checked) {
+                // Only one time slot can be checked at once
+                checkboxes.forEach((box) => {
+                    if (box !== timeslot) box.checked = false;
+                });
+                selected_time = timeslot.closest('label').textContent.trim();
+            } else {
+                selected_time = '';
             }
-        })
+        });
     });
+}
+
+function checkoutlist() {
+    const checkout = document.getElementById('checkout');
+    if (!checkout) return;
+
+    const checked = document.querySelectorAll('.schedule li:not(.timeslot) input:checked');
+    let total = 0;
+    let minutes = 0;
+
+    let html = `<li><span>Barber</span><span>${current_barber}</span></li>`;
+    html += `<li><span>Date</span><span>${selected_date.replace('Selected Date: ', '')}</span></li>`;
+    html += `<li><span>Time</span><span>${selected_time}</span></li>`;
+
+    const services = [];
+    checked.forEach((box) => {
+        const li = box.closest('li');
+        const cost = Number(li.dataset.cost) || 0;
+        total += cost;
+        minutes += Number(li.dataset.time) || 0;
+        services.push(li.dataset.name);
+        html += `<li><span>${li.dataset.name}</span><span>${cost ? '$' + cost.toFixed(2) : 'Price varies'}</span></li>`;
+    });
+
+    html += `<li class="total"><span>Total (about ${minutes} min)</span><span>$${total.toFixed(2)}</span></li>`;
+    checkout.innerHTML = html;
+
+    // Each time slot is one hour, so warn if the services won't fit
+    const warning = document.getElementById('time_warning');
+    if (warning) {
+        warning.textContent = minutes > 60
+            ? 'Heads up: these services take longer than your one-hour slot.'
+            : '';
+    }
+
+    // Fill in the hidden form field that gets sent to BookAppointment.php
+    const bookingData = document.getElementById('bookingData');
+    if (bookingData) {
+        bookingData.value = JSON.stringify({
+            barber: current_barber,
+            date: selected_date.replace('Selected Date: ', ''),
+            time: selected_time,
+            services: services,
+            total: total,
+            minutes: minutes
+        });
+    }
 }
