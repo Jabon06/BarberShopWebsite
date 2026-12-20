@@ -45,7 +45,7 @@ const barber_services = [
   
   // Barber 4: Fades & Creative Designs
   [
-    "the-fade",
+    "drop-fade",
     "low-fade",
     "high-fade",
     "taper-fade",
@@ -167,7 +167,8 @@ function CreateCalendar(){
             }
             let day = daysinweek[j];
             x++;
-            if(isPastDay(currentYear, currentMonth , x)){
+            let closed_day = 1;
+            if(isPastDay(currentYear, currentMonth , x) || j == closed_day){
             calendarcontent += "<td class='Calendar_day pastday'><div class='cell-wrapper'><span class='day-number'>" + day + "<br><br>" + x + "</span></div> </td>";
         }
         else
@@ -196,6 +197,7 @@ function SelectDateAndProceed(button) {
     if (calendarView && haircutView) {
         switchView(calendarView, haircutView);
     }
+    markTakenSlots();
 }
 
 function GoBackToCalendar() {
@@ -377,4 +379,39 @@ function checkoutlist() {
             minutes: minutes
         });
     }
+}
+
+function saveBookingLocally() {
+    const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+    bookings.push({
+        barber: current_barber,
+        date: selected_date,
+        time: selected_time.split(' - ')[0]   // "9am - 10am" becomes "9am", matching the li ids
+    });
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+}
+
+function getTakenSlots() {
+    const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+    return bookings
+        .filter(b => b.barber === current_barber && b.date === selected_date)
+        .map(b => b.time);
+}
+
+// takenTimes is an array like ["9am", "2pm"]
+function markTakenSlots() {
+    const takenTimes = getTakenSlots();
+    document.querySelectorAll('#Timeslots li').forEach((li) => {
+        const box = li.querySelector('input');
+        const taken = takenTimes.includes(li.id);
+
+        box.disabled = taken;
+        if (taken && box.checked) {
+            box.checked = false;   // un-check it if they had picked it
+            selected_time = '';
+        }
+        // toggle adds the class when taken is true and removes it when false,
+        // so changing dates or barbers resets the slots automatically
+        li.classList.toggle('greyed-out', taken);
+    });
 }

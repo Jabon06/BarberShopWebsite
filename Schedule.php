@@ -68,8 +68,8 @@
     <li id="long-round-layered" data-name="Long Round Layered" data-time="60" data-cost="50">
       <label><input type="checkbox" class="checkbox" onchange="updatetotals(event)" /> Long Round Layered - $50 (60 min)</label>
     </li>
-    <li id="the-fade" data-name="The Fade" data-time="45" data-cost="45">
-      <label><input type="checkbox" class="checkbox" onchange="updatetotals(event)" /> The Fade - $45 (45 min)</label>
+    <li id="drop-fade" data-name="Drop Fade" data-time="45" data-cost="45">
+      <label><input type="checkbox" class="checkbox" onchange="updatetotals(event)" /> Drop Fade - $45 (45 min)</label>
     </li>
     <li id="bald-head" data-name="Bald Head" data-time="30" data-cost="30">
       <label><input type="checkbox" class="checkbox" onchange="updatetotals(event)" /> Bald Head - $30 (30 min)</label>

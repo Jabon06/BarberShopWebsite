@@ -14,7 +14,7 @@ session_start();
 <?php
 $Login = '<a href="Login.php" class="nav_links">Login</a>';
 $Logout = '<a href="Logout.php" class="nav_links">Logout</a>';
-$Welcome = isset($_SESSION['Firstname']) ? 'Welcome ' . $_SESSION['Firstname'] : 'Welcome <br >Guest User';
+$Welcome = isset($_SESSION['Firstname']) ? 'Welcome ' . $_SESSION['Firstname'] : 'Welcome <br>Guest User';
 $Is_Loggedin = isset($_SESSION['Firstname']);
 ?>
     <body>
@@ -24,13 +24,13 @@ $Is_Loggedin = isset($_SESSION['Firstname']);
     <h2>WCC Barbershop</h2>
     </div>
      <nav class="nav_barbershop">
-    <h2 style= "padding-right:20px;">
+    <h2 style="height: 50px; padding-right:20px;">
     <?php
      echo $Welcome;
     ?>
     </h2>
     <?php if(!$Is_Loggedin){
-            echo '<h2 style="height: 50px; border-left: 3px solid white; padding-left: 25px; text-align:"> ' . $Login . '</h2>';
+            echo '<h2 style="height: 50px; border-left: 3px solid white; padding-left: 25px;"> ' . $Login . '</h2>';
     }
     else
         echo '<h2 style="height: 50px; border-left: 3px solid white; padding-left: 25px;">' . $Logout . '</h2>';

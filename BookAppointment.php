@@ -1,6 +1,4 @@
 <?php
-// These checks come BEFORE including header.php, because header() redirects
-// only work if no HTML has been sent to the browser yet.
 
 // If someone opens this page directly without booking, send them back
 if (!isset($_POST['booking'])) {

@@ -8,7 +8,7 @@ include('header.php')
   <div class="haircuts-grid">
     <!-- Repeat this card structure for all 20 haircuts -->
     <div class="haircut-card">
-      <img src="lowfade.webp" alt="Low Fade" class="haircut-img">
+      <img src="Haircut%20Images/lowfade.jpg" alt="Low Fade" class="haircut-img">
       <h3>Low Fade</h3>
       <p class="haircut-price">$30.00</p>
       <p class="haircut-time">Time: 35 min</p>
@@ -16,7 +16,7 @@ include('header.php')
     </div>
     
      <div class="haircut-card">
-      <img src="highfade.webp" alt="High Fade" class="haircut-img">
+      <img src="Haircut%20Images/highfade.jpg" alt="High Fade" class="haircut-img">
       <h3>High Fade</h3>
       <p class="haircut-price">$30.00</p>
       <p class="haircut-time">Time: 35 min</p>
@@ -24,7 +24,7 @@ include('header.php')
     </div>
 
     <div class="haircut-card">
-      <img src="taper.webp" alt="Taper Fade" class="haircut-img">
+      <img src="Haircut%20Images/taper.jpg" alt="Taper Fade" class="haircut-img">
       <h3>Taper Fade</h3>
       <p class="haircut-price">$25.00</p>
       <p class="haircut-time">Time: 25 min</p>
@@ -32,7 +32,7 @@ include('header.php')
     </div>
 
     <div class="haircut-card">
-      <img src="crewcut.webp" alt="Crew Cut" class="haircut-img">
+      <img src="Haircut%20Images/crewcut.jpg" alt="Crew Cut" class="haircut-img">
       <h3>Crew Cut</h3>
       <p class="haircut-price">$25.00</p>
       <p class="haircut-time">Time: 30 min</p>
@@ -40,7 +40,7 @@ include('header.php')
     </div>
 
      <div class="haircut-card">
-  <img src="Undercut.webp" alt="Undercut" class="haircut-img">
+  <img src="Haircut%20Images/undercut.jpg" alt="Undercut" class="haircut-img">
   <h3>Undercut</h3>
   <p class="haircut-price">$40.00</p>
   <p class="haircut-time">Time: 40 min</p>
@@ -48,7 +48,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Classic-Quiff.webp" alt="Classic Quiff" class="haircut-img">
+  <img src="Haircut%20Images/classicquiff.jpg" alt="Classic Quiff" class="haircut-img">
   <h3>Classic Quiff</h3>
   <p class="haircut-price">$45.00</p>
   <p class="haircut-time">Time: 45 min</p>
@@ -56,7 +56,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Classic-Pompadour.webp" alt="Classic Pompadour" class="haircut-img">
+  <img src="Haircut%20Images/classicpompadour.jpg" alt="Classic Pompadour" class="haircut-img">
   <h3>Classic Pompadour</h3>
   <p class="haircut-price">$50.00</p>
   <p class="haircut-time">Time: 50 min</p>
@@ -64,15 +64,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Crew-Cut.webp" alt="The Crew Cut" class="haircut-img">
-  <h3>The Crew Cut</h3>
-  <p class="haircut-price">$35.00</p>
-  <p class="haircut-time">Time: 30 min</p>
-  <p class="haircut-desc">A neat, low-maintenance cut with tapered sides and slightly longer hair on top that is easy to style.</p>
-</div>
-
-<div class="haircut-card">
-  <img src="Buzz-Cut.webp" alt="The Buzz Cut (Military Cut)" class="haircut-img">
+  <img src="Haircut%20Images/buzzcut.jpg" alt="The Buzz Cut (Military Cut)" class="haircut-img">
   <h3>The Buzz Cut (Military Cut)</h3>
   <p class="haircut-price">$30.00</p>
   <p class="haircut-time">Time: 20 min</p>
@@ -80,7 +72,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Side-Part.webp" alt="The Side Part" class="haircut-img">
+  <img src="Haircut%20Images/sidepart.jpg" alt="The Side Part" class="haircut-img">
   <h3>The Side Part</h3>
   <p class="haircut-price">$40.00</p>
   <p class="haircut-time">Time: 40 min</p>
@@ -88,7 +80,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Tousled-Bad-Boy-Cut.webp" alt="Tousled - The Bad Boy Cut" class="haircut-img">
+  <img src="Haircut%20Images/tousled.jpg" alt="Tousled - The Bad Boy Cut" class="haircut-img">
   <h3>Tousled - The Bad Boy Cut</h3>
   <p class="haircut-price">$45.00</p>
   <p class="haircut-time">Time: 45 min</p>
@@ -96,7 +88,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Long-Round-Layered.webp" alt="Long Round Layered" class="haircut-img">
+  <img src="Haircut%20Images/layered.jpg" alt="Long Round Layered" class="haircut-img">
   <h3>Long Round Layered</h3>
   <p class="haircut-price">$50.00</p>
   <p class="haircut-time">Time: 60 min</p>
@@ -104,15 +96,15 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="The-Fade.webp" alt="The Fade" class="haircut-img">
-  <h3>The Fade</h3>
+  <img src="Haircut%20Images/dropfade.jpg" alt="Drop Fade" class="haircut-img">
+  <h3>Drop Fade</h3>
   <p class="haircut-price">$45.00</p>
   <p class="haircut-time">Time: 45 min</p>
   <p class="haircut-desc">A smooth, gradual transition from longer hair on top down to skin or close clippers along the sides and back.</p>
 </div>
 
 <div class="haircut-card">
-  <img src="Bald-Head.webp" alt="Bald Head" class="haircut-img">
+  <img src="Haircut%20Images/baldie.jpg" alt="Bald Head" class="haircut-img">
   <h3>Bald Head</h3>
   <p class="haircut-price">$30.00</p>
   <p class="haircut-time">Time: 30 min</p>
@@ -120,7 +112,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Kids-Haircut.webp" alt="Kids Haircut" class="haircut-img">
+  <img src="Haircut%20Images/kidscut.jpeg" alt="Kids Haircut" class="haircut-img">
   <h3>Kids Haircut</h3>
   <p class="haircut-price">$20.00</p>
   <p class="haircut-time">Time: 25 min</p>
@@ -128,7 +120,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Beard-Trim.webp" alt="Beard Trim" class="haircut-img">
+  <img src="Haircut%20Images/beardtrim.jpg" alt="Beard Trim" class="haircut-img">
   <h3>Beard Trim</h3>
   <p class="haircut-price">$15.00</p>
   <p class="haircut-time">Time: 5 min</p>
@@ -136,7 +128,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Beard-Shaping.webp" alt="Beard Shaping" class="haircut-img">
+  <img src="Haircut%20Images/beardshaping.jpg" alt="Beard Shaping" class="haircut-img">
   <h3>Beard Shaping</h3>
   <p class="haircut-price">$30.00</p>
   <p class="haircut-time">Time: 10 min</p>
@@ -144,7 +136,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Hot-Towel-Shave.webp" alt="Hot Towel Shave" class="haircut-img">
+  <img src="Haircut%20Images/hottowelshave.jpg" alt="Hot Towel Shave" class="haircut-img">
   <h3>Hot Towel Shave</h3>
   <p class="haircut-price">$30.00</p>
   <p class="haircut-time">Time: 10 min</p>
@@ -152,7 +144,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Hair-Wash.webp" alt="Hair Wash" class="haircut-img">
+  <img src="Haircut%20Images/hairwash.jpg" alt="Hair Wash" class="haircut-img">
   <h3>Hair Wash</h3>
   <p class="haircut-price">$8.00</p>
   <p class="haircut-time">Time: 10 min</p>
@@ -160,7 +152,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Hair-Styling.webp" alt="Hair Styling" class="haircut-img">
+  <img src="Haircut%20Images/hairstyling.webp" alt="Hair Styling" class="haircut-img">
   <h3>Hair Styling</h3>
   <p class="haircut-price">$10.00</p>
   <p class="haircut-time">Time varies by barber</p>
@@ -168,7 +160,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Eyebrow-Trim.webp" alt="Eyebrow Trim" class="haircut-img">
+  <img src="Haircut%20Images/eyebrow.jpg" alt="Eyebrow Trim" class="haircut-img">
   <h3>Eyebrow Trim</h3>
   <p class="haircut-price">$15.00</p>
   <p class="haircut-time">Time: 5 min</p>
@@ -176,7 +168,7 @@ include('header.php')
 </div>
 
 <div class="haircut-card">
-  <img src="Line-Up-Shape-Up.webp" alt="Line Up / Shape Up" class="haircut-img">
+  <img src="Haircut%20Images/shapeup.jpg" alt="Line Up / Shape Up" class="haircut-img">
   <h3>Line Up / Shape Up</h3>
   <p class="haircut-price">$15.00</p>
   <p class="haircut-time">Time: 15 min</p>
@@ -252,21 +244,20 @@ include('header.php')
             <div id="haircutViewSection" class="modal-view hidden">
               <h3 class="Text_display" id = "SelectedDateDisplay">Selected Date: </h3>
                 <?php include('Schedule.php');?>
-                <button class="back-btn" onclick="GoBackToCalendar()">← Back to Calendar</button>
+                <button class="back-btn" onclick="GoBackToCalendar()" style="margin-top: 40px;">← Back to Calendar</button>
                 <h3 class = "Text_display" id="cost_time"></h3>
                 <button class="back-btn" id="confirm_haircuts" onclick="ConfirmationScreen()">Confirm Cart</button>
             </div>
 
             <div id="Confirmation_Screen" class="modal-view hidden">
               <button class="back-btn" onclick="GoBackToCart()">← Back to Cart</button>
-                <!-- Uses its own class, not "schedule", so the service selectors don't pick it up -->
                 <ul class="checkout" id="checkout">
                 </ul>
                 <p class="time-warning" id="time_warning"></p>
                 <p class="pay-note">Payment is collected at the shop.</p>
 
                 <!-- The hidden field is filled in by checkoutlist() in BarbershopScript.JS -->
-                <form method="post" action="BookAppointment.php" class="booking-form">
+                <form method="post" action="BookAppointment.php" class="booking-form" onsubmit="saveBookingLocally()">
                     <input type="hidden" name="booking" id="bookingData">
                     <button type="submit" class="BookApp">Confirm &amp; Book</button>
                 </form>

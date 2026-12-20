@@ -40,7 +40,7 @@ STYLE. QUALITY.</h1>
                 <th style="text-decoration: underline;">Hours</th>
                 <tr>
                     <td>Monday</td>
-                    <td>9am - 9pm</td>
+                    <td>Closed</td>
                 </tr>
                 <tr>
                     <td>Tuesday</td>
@@ -60,11 +60,11 @@ STYLE. QUALITY.</h1>
                 </tr>
                  <tr>
                     <td>Saturday</td>
-                    <td>9am - 8pm</td>
+                    <td>9am - 9pm</td>
                 </tr>
                 <tr>
                     <td>Sunday</td>
-                    <td>11am - 7pm</td>
+                    <td>11am - 9pm</td>
                 </tr>
         </table>
     </div>
