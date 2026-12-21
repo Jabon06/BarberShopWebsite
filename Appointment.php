@@ -182,48 +182,48 @@ include('header.php')
             <caption class = table_title><strong>Barbers</strong></caption>
             <tr style="margin-bottom: 20px;">
                 <td class="Barber_cell">
-                    <h2>Barber 1</h2>
+                    <h2>Alfredo</h2>
                     <button class="BookApp" id = "Barber_1" onclick="Clickbookbarber(this)" style="font-size:1em; padding: 10px 20px;">Book Appointment</button>
                     <br>
-                    <h3>Hours: 9am - 4pm</h3>
-                    <p>Barber 1 specializes in traditional cuts and beard trims.</p>
+                    <h3>Hours: Tue - Sun (see shop hours)</h3>
+                    <p>Alfredo specializes in traditional cuts and beard trims.</p>
                 </td>
                 <td class="Barber_cell">
-                    <h2>Barber 2</h2>
+                    <h2>John</h2>
                     <button class="BookApp" id = "Barber_2" onclick="Clickbookbarber(this)" style="font-size:1em; padding: 10px 20px;">Book Appointment</button>
                     <br>
-                    <h3>Hours: 10am - 5pm</h3>
-                    <p>Barber 2 specializes in modern styles and haircuts.</p>
+                    <h3>Hours: Tue - Sun (see shop hours)</h3>
+                    <p>John specializes in modern styles and haircuts.</p>
                 </td>
                 <td class="Barber_cell">
-                    <h2>Barber 3</h2>
+                    <h2>Miller</h2>
                     <button class="BookApp" id = "Barber_3" onclick="Clickbookbarber(this)" style="font-size:1em; padding: 10px 20px;">Book Appointment</button>
                     <br>
-                    <h3>Hours: 11am - 6pm</h3>
-                    <p>Barber 3 specializes in unique styles and personalized cuts.</p>
+                    <h3>Hours: Tue - Sun (see shop hours)</h3>
+                    <p>Miller specializes in unique styles and personalized cuts.</p>
                 </td>
             </tr>
             <tr>
                 <td class="Barber_cell">
-                    <h2>Barber 4</h2>
+                    <h2>Lebron</h2>
                     <button class="BookApp" id = "Barber_4" onclick="Clickbookbarber(this)" style="font-size:1em; padding: 10px 20px;">Book Appointment</button>
                     <br>
-                    <h3>Hours: 9am - 5pm</h3>
-                    <p>Barber 4 specializes in fades and creative designs.</p>
+                    <h3>Hours: Tue - Sun (see shop hours)</h3>
+                    <p>Lebron specializes in fades and creative designs.</p>
                 </td>
                 <td class="Barber_cell">
-                    <h2>Barber 5</h2>
+                    <h2>Magnus</h2>
                     <button class="BookApp" id = "Barber_5" onclick="Clickbookbarber(this)" style="font-size:1em; padding: 10px 20px;">Book Appointment</button>
                     <br>
-                    <h3>Hours: 11am - 8pm</h3>
-                    <p>Barber 5 specializes in classic cuts and grooming services.</p>
+                    <h3>Hours: Tue - Sun (see shop hours)</h3>
+                    <p>Magnus specializes in classic cuts and grooming services.</p>
                 </td>
                 <td class="Barber_cell">
-                    <h2>Barber 6</h2>
+                    <h2>Matthew</h2>
                     <button class="BookApp" id = "Barber_6" onclick="Clickbookbarber(this)" style="font-size:1em; padding: 10px 20px;">Book Appointment</button>
                     <br>
-                    <h3>Hours: 11am - 8pm</h3>
-                    <p>Barber 6 specializes in trendy styles and color treatments.</p>
+                    <h3>Hours: Tue - Sun (see shop hours)</h3>
+                    <p>Matthew specializes in trendy styles and color treatments.</p>
                 </td>
             </tr>
         </table>
@@ -257,7 +257,7 @@ include('header.php')
                 <p class="pay-note">Payment is collected at the shop.</p>
 
                 <!-- The hidden field is filled in by checkoutlist() in BarbershopScript.JS -->
-                <form method="post" action="BookAppointment.php" class="booking-form" onsubmit="saveBookingLocally()">
+                <form method="post" action="BookAppointment.php" class="booking-form">
                     <input type="hidden" name="booking" id="bookingData">
                     <button type="submit" class="BookApp">Confirm &amp; Book</button>
                 </form>

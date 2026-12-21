@@ -8,7 +8,7 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="Barbershopstyle.css">
     <link rel="icon" type="image/png" href="ScissorLogo.png">
-    <script src="BarbershopScript.js"></script>
+    <script src="BarbershopScript.JS"></script>
     <title><?php echo $PageTitle; ?></title>
 </head>
 <?php
@@ -32,9 +32,11 @@ $Is_Loggedin = isset($_SESSION['Firstname']);
     <?php if(!$Is_Loggedin){
             echo '<h2 style="height: 50px; border-left: 3px solid white; padding-left: 25px;"> ' . $Login . '</h2>';
     }
-    else
+    else{
+		echo '<h2 style="height: 50px; border-left: 3px solid white; padding-left: 25px; padding-right: 20px;"><a href="Appointments.php" class="nav_links">My Appointments</a></h2>';
         echo '<h2 style="height: 50px; border-left: 3px solid white; padding-left: 25px;">' . $Logout . '</h2>';
-    ?>
+    }
+	?>
     <!--<button onclick="ClickMenuButton()" class="menu-button">
         <span class="dash"></span>
         <span class="dash"></span>

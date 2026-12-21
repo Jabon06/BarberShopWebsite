@@ -2,7 +2,7 @@ const barber_services = [
   // Barber 1: Traditional Cuts & Beard Trims
   [
     "the-side-part",
-    "the-crew-cut",
+    "crew-cut",
     "beard-trim",
     "beard-shaping",
     "9am",
@@ -98,6 +98,7 @@ const barber_services = [
 ];
 
 let current_barber = '';
+let barber_id = 0;
 function ClickMenuButton() {
     const navBarbershop = document.querySelector('nav.nav_barbershop');
     if (navBarbershop) {
@@ -108,6 +109,7 @@ function ClickMenuButton() {
 function Clickbookbarber(button) {
     resetCart(); // clear any selections left over from a different barber
     Barberservices(button);
+    barber_id = button.id.at(-1);
     const Calendar_container = document.querySelector('.Calendar_container');
     if (!Calendar_container) return;
 
@@ -119,6 +121,7 @@ function Clickbookbarber(button) {
         current_barber = nearesth2.textContent;
         nearesth1.textContent = "Book with " + nearesth2.textContent;
     }
+    console.log(current_barber);
 }
 
 let Today = new Date();
@@ -144,7 +147,6 @@ function CreateCalendar(){
     const currentYear = currentDate.getFullYear();
     const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-    const lastDay = new Date(currentYear, currentMonth, daysInMonth).getDay();
     const month = document.querySelector("#Calendar caption strong");
     const monthnames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const daysinweek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -197,7 +199,7 @@ function SelectDateAndProceed(button) {
     if (calendarView && haircutView) {
         switchView(calendarView, haircutView);
     }
-    markTakenSlots();
+    loadtakenslots();
 }
 
 function GoBackToCalendar() {
@@ -368,7 +370,6 @@ function checkoutlist() {
     }
 
     // Fill in the hidden form field that gets sent to BookAppointment.php
-    const bookingData = document.getElementById('bookingData');
     if (bookingData) {
         bookingData.value = JSON.stringify({
             barber: current_barber,
@@ -381,29 +382,17 @@ function checkoutlist() {
     }
 }
 
-function saveBookingLocally() {
-    const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-    bookings.push({
-        barber: current_barber,
-        date: selected_date,
-        time: selected_time.split(' - ')[0]   // "9am - 10am" becomes "9am", matching the li ids
-    });
-    localStorage.setItem('bookings', JSON.stringify(bookings));
+function loadtakenslots(){
+    const date = selected_date.replace('Selected Date: ', '');
+    fetch(`Gettakenslots.php?barber_id=${encodeURIComponent(barber_id)}&appt_date=${encodeURIComponent(date)}`)
+    .then(r => r.json())
+    .then(markTakenSlots); 
 }
-
-function getTakenSlots() {
-    const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-    return bookings
-        .filter(b => b.barber === current_barber && b.date === selected_date)
-        .map(b => b.time);
-}
-
 // takenTimes is an array like ["9am", "2pm"]
-function markTakenSlots() {
-    const takenTimes = getTakenSlots();
+function markTakenSlots(times) {
     document.querySelectorAll('#Timeslots li').forEach((li) => {
         const box = li.querySelector('input');
-        const taken = takenTimes.includes(li.id);
+        const taken = times.includes(li.id);
 
         box.disabled = taken;
         if (taken && box.checked) {

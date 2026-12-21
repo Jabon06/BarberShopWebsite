@@ -53,8 +53,8 @@
     <li id="classic-pompadour" data-name="Classic Pompadour" data-time="50" data-cost="50">
       <label><input type="checkbox" class="checkbox" onchange="updatetotals(event)" /> Classic Pompadour - $50 (50 min)</label>
     </li>
-    <li id="the-crew-cut" data-name="The Crew Cut" data-time="30" data-cost="35">
-      <label><input type="checkbox" class="checkbox" onchange="updatetotals(event)" /> The Crew Cut - $35 (30 min)</label>
+    <li id="crew-cut" data-name="Crew Cut" data-time="30" data-cost="25">
+      <label><input type="checkbox" class="checkbox" onchange="updatetotals(event)" /> Crew Cut - $25 (30 min)</label>
     </li>
     <li id="the-buzz-cut-military-cut" data-name="The Buzz Cut (Military Cut)" data-time="20" data-cost="30">
       <label><input type="checkbox" class="checkbox" onchange="updatetotals(event)" /> The Buzz Cut (Military Cut) - $30 (20 min)</label>

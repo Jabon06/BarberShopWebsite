@@ -136,11 +136,12 @@ a{
 	box-shadow:none;
 }
 .nav_barbershop{
-	width:300px;
+	width:auto;  /* after adding appointments it needed this, old was 300px */
 	display:flex;
 	flex-direction: row;
 	margin-right: 20px;
 }
+
 /*
 .nav_barbershop li{
 	text-decoration: none;
@@ -659,4 +660,11 @@ input[type="checkbox"] {
 
 .greyed-out label {
     cursor: not-allowed;
+}
+
+.form-error {
+    color: red;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
 }
